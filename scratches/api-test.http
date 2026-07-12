@@ -1,0 +1,37 @@
+### ۱. تست گرفتن تمام کاربران (GET Request)
+GET http://localhost:8080/users
+Accept: application/json
+
+###
+
+
+POST http://localhost:8080/users
+Content-Type: application/json
+
+{
+  "name": "Aryatam",
+  "age": 20
+}
+
+###
+
+GET http://localhost:8080/users/Aryatam
+Accept: application/json
+
+### Bulk Onboard - Success Scenario
+POST http://localhost:8080/users/bulke
+Content-Type: application/json
+
+[
+  {
+    "name": "Arvin",
+    "age": 24
+  },
+  {
+    "name": "Sina",
+    "age": 27
+  }
+]
+
+###
+GET http://localhost:8080/logs

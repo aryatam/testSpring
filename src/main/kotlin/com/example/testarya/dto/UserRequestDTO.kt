@@ -1,4 +1,4 @@
-package com.example.aryatamtest.dto
+package com.example.testarya.dto
 
 import jakarta.validation.constraints.Min
 import jakarta.validation.constraints.NotBlank

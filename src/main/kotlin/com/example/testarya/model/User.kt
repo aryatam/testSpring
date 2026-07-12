@@ -1,9 +1,12 @@
 package com.example.testarya.model
 
-import jakarta.validation.constraints.Min
-import jakarta.validation.constraints.NotBlank
+import jakarta.persistence.Id
+import jakarta.persistence.Entity
+import jakarta.persistence.Table
 
-data class User(
-    val name: String,
+@Entity
+@Table(name = "app_user")
+class User(
+    @Id val name: String,
     val age: Int
 )
