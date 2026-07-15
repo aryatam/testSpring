@@ -24,12 +24,25 @@ class ActivityConsumer (
             val event = record.value()
             val name = event.username
             val action = event.action
-            try {
-
+            val key = record.key()
+            var done = false
+            var retries = 0
+            while (!done && retries < 5) {
+                retries++
+                try {
+                    activityLogClickHouse.insert(name, action)
+                    done = true
+                }
+                catch (e: Exception) {
+                    if (retries < 5) {
+                        Thread.sleep(500)
+                    }
+                }
             }
-            catch (e: Exception) {
-
+            if (!done) {
+                kafkaTemplate.send("user-activity-error", record.key(), event)
             }
         }
+        ack.acknowledge()
     }
 }

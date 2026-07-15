@@ -29,7 +29,18 @@ class ActivityLogClickHouse(private val connection: Connection) {
         }
     }
 
-    fun insertBatch(event: List<ActivityLogClickHouse>) {}
+    fun insertBatch(events: List<Pair<String, String>>) {
+        val sql = "INSERT INTO binoban.user_activity_logs (username, action) VALUES (?, ?)"
+
+        connection.prepareStatement(sql).use { stmt ->
+            events.forEach { event ->
+                stmt.setString(1, event.first)
+                stmt.setString(2, event.second)
+                stmt.addBatch()
+            }
+            stmt.executeBatch()
+        }
+    }
 
     fun summary(username: String): Map<String, Int> {
         val sql = """

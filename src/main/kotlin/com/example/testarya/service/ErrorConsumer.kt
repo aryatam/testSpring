@@ -30,9 +30,9 @@ class ErrorConsumer (private val errorLogClickHouse: ErrorLogClickHouse) {
     @KafkaListener(topics = ["activity-error-test"], groupId = "error-group")
     fun listenerActivity(userActivity: UserActivityEvent , ack: Acknowledgment) {
         try {
-
+            logger.info { "User ${userActivity.username} error received" }
         } catch (e : Exception) {
-
+            logger.error(e) { "Error during error log click for user ${userActivity.username}" }
         }
         finally {
             ack.acknowledge()
