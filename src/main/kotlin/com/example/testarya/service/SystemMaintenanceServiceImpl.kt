@@ -4,22 +4,22 @@ import com.example.testarya.repository.AuditLogRepository
 import org.springframework.scheduling.annotation.Scheduled
 import org.springframework.stereotype.Service
 import org.springframework.transaction.annotation.Transactional
+import io.github.oshai.kotlinlogging.KotlinLogging
 
+private val logger = KotlinLogging.logger {}
 @Service
-
 
 class SystemMaintenanceServiceImpl(private val auditLogRepository: AuditLogRepository)
     : SystemMaintenanceService {
 
     @Scheduled(fixedDelay = 10000)
-    @Transactional
     override fun logCleaner() {
         if (auditLogRepository.count() < 10) {
-            print("Heathy")
+            logger.info("Heathy")
         }
         else {
             auditLogRepository.deleteAll()
-            print("Audit logs deleted")
+            logger.info("Not Healthy, Deleted")
         }
     }
 }

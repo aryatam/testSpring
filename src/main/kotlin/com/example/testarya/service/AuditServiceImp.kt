@@ -18,4 +18,5 @@ class AuditServiceImp (private val auditLogRepository: AuditLogRepository) : Aud
     override fun getAuditLogs(): List<AuditLog> {
         return auditLogRepository.findAll()
     }
+
 }

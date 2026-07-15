@@ -1,0 +1,17 @@
+  services:
+    binoban_clickhouse:
+      image: clickhouse/clickhouse-server:25.7
+      container_name: binoban_clickhouse
+      ports:
+        - "8123:8123"  # HTTP interface
+        - "9000:9000"  # TCP interface
+      volumes:
+        - clickhouse_data:/var/lib/clickhouse
+      environment:
+        CLICKHOUSE_USER: ch_user
+        CLICKHOUSE_PASSWORD: ch_password
+        CLICKHOUSE_DB: binoban
+        TZ: Asia/Tehran
+
+  volumes:
+    clickhouse_data:

@@ -27,4 +27,14 @@ class GlobalExceptionHandler {
         }
         return ResponseEntity(error, HttpStatus.BAD_REQUEST)
     }
+
+    @ExceptionHandler(BulkLock::class)
+    fun handleBulkLock(ex: BulkLock): ResponseEntity<String> {
+        return ResponseEntity((ex.message) ?: "Invalid message" , HttpStatus.CONFLICT)
+    }
+
+    @ExceptionHandler(RateLimitExceededException::class)
+    fun handleRateLimitExceeded(ex: RateLimitExceededException): ResponseEntity<String> {
+        return ResponseEntity(ex.message, HttpStatus.TOO_MANY_REQUESTS)
+    }
 }

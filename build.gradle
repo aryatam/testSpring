@@ -6,14 +6,25 @@ plugins {
     id 'org.jetbrains.kotlin.plugin.jpa' version '2.1.0'
 }
 
+
+
 group = 'com.example'
 version = '0.0.1-SNAPSHOT'
-
 repositories {
     mavenCentral()
+    maven {
+        url "https://gitir.binoban.io/api/v4/projects/59/packages/maven"
+        credentials {
+            username = gitlabMavenUser
+            password = gitlabMavenToken
+        }
+    }
 }
-
 dependencies {
+
+    implementation 'org.springframework.boot:spring-boot-starter-jdbc'
+    implementation 'com.clickhouse:clickhouse-jdbc:0.6.0'
+    implementation("org.springframework.kafka:spring-kafka")
     implementation('org.springframework.boot:spring-boot-starter-actuator')
     implementation 'io.micrometer:micrometer-registry-prometheus'
     implementation 'org.postgresql:postgresql'
@@ -22,12 +33,19 @@ dependencies {
     implementation 'org.springframework.boot:spring-boot-starter-validation'
     implementation 'com.fasterxml.jackson.module:jackson-module-kotlin'
     implementation 'org.jetbrains.kotlin:kotlin-reflect'
+    implementation 'org.springframework.boot:spring-boot-starter-data-redis'
+    implementation("com.clickhouse:clickhouse-jdbc:0.6.5:all")
+    implementation("org.apache.httpcomponents.client5:httpclient5")
+    implementation 'io.github.oshai:kotlin-logging-jvm:4.0.0'
+    implementation 'org.slf4j:slf4j-simple:2.0.3'
+    implementation "io.binoban:spring-commons-clickhouse:0.3.76"
     runtimeOnly 'com.h2database:h2'
-
     testImplementation 'org.springframework.boot:spring-boot-starter-test'
     testImplementation 'org.jetbrains.kotlin:kotlin-test-junit5'
     runtimeOnly 'org.postgresql:postgresql'
 }
+
+
 
 kotlin {
     compilerOptions {
@@ -35,6 +53,7 @@ kotlin {
         freeCompilerArgs.add("-Xjsr305=strict")
     }
 }
+
 
 allOpen {
     annotation 'jakarta.persistence.Entity'
@@ -45,3 +64,4 @@ allOpen {
 tasks.named('test') {
     useJUnitPlatform()
 }
+

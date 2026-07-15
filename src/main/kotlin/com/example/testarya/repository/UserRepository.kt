@@ -9,6 +9,4 @@ import org.springframework.stereotype.Repository
 interface UserRepository : JpaRepository<User,String> {
     fun findByName(name: String) : User?
     fun existsByName(name: String) : Boolean
-    @Query("select u from User u where u.name = :name")
-    fun customQuery(name: String)
 }
